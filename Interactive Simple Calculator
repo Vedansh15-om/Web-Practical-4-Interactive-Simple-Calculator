@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 320px; margin: 40px auto; padding: 0 16px; text-align: center; }
+    input { width: 100%; padding: 10px; margin: 6px 0; box-sizing: border-box; }
+    button { width: 60px; height: 44px; font-size: 20px; margin: 6px 3px; }
+    #result { font-size: 22px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Simple Calculator</h1>
+  <label for="num1">First number</label>
+  <input type="number" id="num1">
+  <label for="num2">Second number</label>
+  <input type="number" id="num2">
+  <button id="addBtn" aria-label="Add">+</button>
+  <button id="subBtn" aria-label="Subtract">&minus;</button>
+  <button id="mulBtn" aria-label="Multiply">&times;</button>
+  <button id="divBtn" aria-label="Divide">&divide;</button>
+  <p id="result">Result:</p>
+  <script src="script.js"></script>
+</body>
+</html>
+
+function add(a, b) { return a + b; }
+function subtract(a, b) { return a - b; }
+function multiply(a, b) { return a * b; }
+function divide(a, b) {
+  if (b === 0) {
+    return "Cannot divide by zero";
+  }
+  return a / b;
+}
+
+// Read both inputs, run the chosen function and show the answer
+function calculate(operation) {
+  const first = document.getElementById("num1").value;
+  const second = document.getElementById("num2").value;
+  const result = document.getElementById("result");
+
+  if (first === "" || second === "") {
+    result.textContent = "Please enter both numbers";
+    return;
+  }
+  result.textContent = "Result: " + operation(Number(first), Number(second));
+}
+
+document.getElementById("addBtn").addEventListener("click", () => calculate(add));
+document.getElementById("subBtn").addEventListener("click", () => calculate(subtract));
+document.getElementById("mulBtn").addEventListener("click", () => calculate(multiply));
+document.getElementById("divBtn").addEventListener("click", () => calculate(divide));
